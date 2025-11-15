@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Hàng Hóa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: black;
+            padding: 10px;
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        #cart-box {
+            position: fixed;
+            top: 80px;
+            right: 15px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #bbb;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 999;
+        }
+        .banner {
+            width: 100%;
+            height: 600px;
+            background-image: url("img/anhbia.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 30px;
+        }
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .product img {
+            width: 100%;
+            height: cover;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+ 
+        .btn-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-buy {
+            flex: 1;
+            padding: 10px;
+            background: #e53935;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-buy:hover {
+            background: #c62828;
+        }
+
+        .btn-cart {
+            flex: 1;
+            padding: 10px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-cart:hover {
+            background: #fb8c00;
+        }
+    </style>
+</head>
+<body>
+
+<div id="cart-box">
+    🛒 Giỏ hàng: <span id="cart-count">0</span>
+</div>
+
+<header>
+    Danh Sách Hàng Hóa
+</header>
+<div class="banner"></div>
+<div class="container">
+
+    <div class="product">
+        <img src="img/world2023.avif">
+        <h3>2023 World Champions T1 Jacket</h3>
+        <p>Giá: 189,000won</p>
+
+         <div class="btn-box">
+            <button class="btn-buy">Mua ngay🛍</button>
+            <button class="btn-cart" onclick="addToCart()">Thêm giỏ hàng🛒</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="img/world2024.png">
+        <h3>2024 T1 World Champions Uniform Jacket</h3>
+        <p>Giá: 189,000won</p>
+
+        <div class="btn-box">
+            <button class="btn-buy">Mua ngay🛍</button>
+            <button class="btn-cart" onclick="addToCart()">Thêm giỏ hàng🛒</button>
+        </div>
+    </div>
+
+    <div class="product">
+        <img src="img/worlds2025.png">
+        <h3>2025 T1 Worlds Uniform Jacket</h3>
+        <p>Giá: 189,000won</p>
+
+        <div class="btn-box">
+            <button class="btn-buy">Mua ngay🛍</button>
+            <button class="btn-cart" onclick="addToCart()">Thêm giỏ hàng🛒</button>
+        </div>
+    </div>
+
+<script>
+    let cart = 0;
+
+    function addToCart() {
+        cart++;
+        document.getElementById("cart-count").textContent = cart;
+    }
+</script>
+
+</body>
+</html>
